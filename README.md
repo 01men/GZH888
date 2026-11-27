@@ -4,18 +4,18 @@
 
 - 产品介绍与接入指南：<https://01men.github.io/GZH888/>
 - 在线试用（网页直接发草稿）：<https://01men.github.io/GZH888/try.html>
-- MCP 端点：`https://atest-0gvlenb46567649d.service.tcloudbase.com/wxdraft/mcp/`
+- MCP 端点：`https://1253918226-f6rid7vb00.ap-shanghai.tencentscf.com/wxdraft/mcp/`
 
 ## 三步接入
 
-1. 公众号后台「设置与开发 → 基本配置 → API IP 白名单」加入 `101.34.223.206`
+1. 公众号后台「设置与开发 → 基本配置 → API IP 白名单」加入 `101.43.28.92`
 2. 把 MCP 地址配置到你的 AI 客户端（Claude / Cursor / Cherry Studio…）：
 
 ```json
 {
   "mcpServers": {
     "gzh-draft": {
-      "url": "https://atest-0gvlenb46567649d.service.tcloudbase.com/wxdraft/mcp/"
+      "url": "https://1253918226-f6rid7vb00.ap-shanghai.tencentscf.com/wxdraft/mcp/"
     }
   }
 }

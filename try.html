@@ -225,7 +225,7 @@
         <pre id="mcpCfg">{
   <span class="k">"mcpServers"</span>: {
     <span class="k">"gzh-draft"</span>: {
-      <span class="k">"url"</span>: <span id="mcpUrl">"https://atest-0gvlenb46567649d.service.tcloudbase.com/wxdraft/mcp/"</span>
+      <span class="k">"url"</span>: <span id="mcpUrl">"https://1253918226-f6rid7vb00.ap-shanghai.tencentscf.com/wxdraft/mcp/"</span>
     }
   }
 }</pre>
@@ -241,7 +241,7 @@
     <div class="sec-title">常见问题</div>
     <div class="sec-sub"></div>
     <details><summary>报错了怎么看？</summary><p>所有错误都返回「人话翻译 + 原始报错」：<code>message</code> 是一句话解释（如“服务器出口 IP 不在公众号 IP 白名单”），<code>raw_error</code> 保留原始 errcode/errmsg 供排查。</p></details>
-    <details><summary>公众号 IP 白名单怎么填？</summary><p>云函数开启了固定公网出口 IP，把它填入公众号后台「设置与开发 → 基本配置 → IP 白名单」即可（当前固定 IP：101.34.223.206）。</p></details>
+    <details><summary>公众号 IP 白名单怎么填？</summary><p>云函数开启了固定公网出口 IP，把它填入公众号后台「设置与开发 → 基本配置 → IP 白名单」即可（当前固定 IP：101.43.28.92）。</p></details>
     <details><summary>一次能同步几篇？有什么限制？</summary><p>单次 1–8 篇（微信上限）。单图 ≤10MB，格式 png/jpg/jpeg/gif/bmp（webp 微信不支持，会明确报错）。标题 ≤64 字、摘要 ≤120 字。</p></details>
   </div>
 </section>
@@ -263,7 +263,7 @@ function saveCfg(){
   const cfg = {}; FIELDS.forEach(f => cfg[f] = document.getElementById(f).value.trim());
   localStorage.setItem("wxsync_cfg", JSON.stringify(cfg));
 }
-const DEFAULT_SERVER = "https://atest-0gvlenb46567649d.service.tcloudbase.com/wxdraft";
+const DEFAULT_SERVER = "https://1253918226-f6rid7vb00.ap-shanghai.tencentscf.com/wxdraft";
 function loadCfg(){
   try{
     const cfg = JSON.parse(localStorage.getItem("wxsync_cfg") || "{}");
