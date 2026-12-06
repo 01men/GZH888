@@ -161,7 +161,7 @@
   }
 }</pre>
       </div>
-      <p class="hint">无需填任何密钥，保存后重启/刷新客户端即可看到 <code>sync_draft</code> 等工具。</p>
+      <p class="hint">无需填任何密钥，保存后重启/刷新客户端即可看到 <code>bind_account</code>（绑定公众号凭据）与 <code>sync_draft_to_wechat</code>（同步草稿）两个工具。当前调用免费开放。</p>
     </div>
 
     <!-- Step 3 -->
@@ -173,7 +173,7 @@
         <pre id="prompt">请帮我把这篇内容发到我的公众号草稿箱。
 
 公众号 AppID：wxYOUR_APPID
-公众号 AppSecret：YOUR_SECRET
+公众号 AppSecret：YOUR_SECRET（首次需要；绑定之后只要 AppID 即可）
 
 标题：为什么你的公众号需要一位 AI 排版助手
 正文：
@@ -183,7 +183,7 @@
 &lt;/section&gt;
 封面图：https://example.com/cover.jpg</pre>
       </div>
-      <p class="hint">AI 会自动完成：图片转存素材库 → 替换正文图片地址 → 写入草稿箱。发完去公众号后台「草稿箱」查看。<b>首次需要 AppSecret</b>，之后只需 AppID（服务会记住你的公众号）。</p>
+      <p class="hint">AI 会自动完成：<code>bind_account</code> 绑定公众号凭据 → 图片转存素材库 → 替换正文图片地址 → <code>sync_draft_to_wechat</code> 写入草稿箱。发完去公众号后台「草稿箱」查看。<b>首次需要 AppSecret</b>，之后只需 AppID（服务会记住你的公众号）。</p>
     </div>
   </div>
 </section>
@@ -196,7 +196,7 @@
     <div class="feat-grid">
       <div class="feat"><span class="num">01</span><h3>原样保真</h3><p>正文只替换图片地址，字体、颜色、排版、结构一个字节都不动，所见即所得。</p></div>
       <div class="feat"><span class="num">02</span><h3>图片自动入库</h3><p>外链图片自动转存到公众号自己的素材库，第三方图床失效也不再裂图。</p></div>
-      <div class="feat"><span class="num">03</span><h3>多号管理</h3><p>首次提供 AppID/Secret 后服务自动记忆，之后只需 AppID；换绑新密钥以最新一次为准。</p></div>
+      <div class="feat"><span class="num">03</span><h3>多号管理</h3><p>首次提供 AppID/Secret 完成绑定，服务自动记住，之后只需 AppID；换绑新密钥以最新一次为准。</p></div>
       <div class="feat"><span class="num">04</span><h3>标准 MCP</h3><p>Streamable HTTP 协议，主流 AI 客户端原生支持，无需安装任何插件。</p></div>
     </div>
     <div class="try-strip" style="margin-top:22px">
@@ -214,10 +214,10 @@
   <div class="wrap">
     <div class="sec-title">常见问题</div>
     <details><summary>需要安装什么吗？</summary><p>不需要。这是标准 MCP 服务，任何支持 MCP 的 AI 客户端都能直接连接；也可以直接在<a href="try.html">网页上试用</a>，零安装。</p></details>
-    <details><summary>我的文章和图片会存在哪？</summary><p>图片转存到该公众号<b>自己的素材库</b>；本服务不留存任何正文与图片，过程文件处理完立即删除。</p></details>
+    <details><summary>我的文章和图片会存在哪？</summary><p>图片转存到该公众号<b>自己的素材库</b>；本服务不留存任何正文与图片，过程文件处理完立即删除。为实现「首次绑定、之后只给 AppID」，服务需要保存该公众号的 AppID 与 AppSecret。</p></details>
     <details><summary>AppSecret 需要每次都填吗？</summary><p>不用。首次提供后服务会记住你的公众号，之后只带 AppID 即可；如果换了新的 Secret，以最新一次提供的为准。</p></details>
-    <details><summary>支持哪些格式？有什么限制？</summary><p>图片支持 png / jpg / gif / bmp（webp 请先转格式），单张不超过 10MB；一次最多 8 篇；标题 ≤64 字、摘要 ≤120 字。</p></details>
-    <details><summary>遇到问题，或需要商业授权？（个人免费调用）</summary><p>发送邮件到 <b>961589511@qq.com</b>，获取支持与商业授权。</p></details>
+    <details><summary>支持哪些格式？有什么限制？</summary><p>图片支持 png / jpg / gif / bmp（webp 请先转格式），单张不超过 10MB；每次同步 1 篇，多次调用可发多篇；标题 ≤64 字。</p></details>
+    <details><summary>现在收费吗？</summary><p>当前<b>免费开放</b>，不需要任何卡密或密钥即可调用（MCP 地址直接填即可）。需要商业授权或技术支持，发送邮件到 <b>961589511@qq.com</b>。</p></details>
   </div>
 </section>
 
