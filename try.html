@@ -148,7 +148,7 @@
 
         <label for="secret">公众号 AppSecret <span style="font-weight:400">（首次必填，之后可省略）</span></label>
         <input type="password" id="secret" placeholder="首次接入提供一次，服务记住后可不填">
-        <div class="hint">填了就先调用 <code>bind_account</code> 绑定/更新凭据；留空则沿用服务已记住的凭据。换了新 Secret 以本次为准。</div>
+        <div class="hint">填了就先调用 <code>bind_account</code> 绑定/更新凭据；留空则沿用服务已记住的凭据。换了新 Secret 以本次为准。<b>建议每次都带上</b>——服务端缓存随实例回收会失效，带上凭据最稳。</div>
 
         <label class="check" style="margin-top:14px">
           <input type="checkbox" id="remember" checked> 在此浏览器中记住以上配置
@@ -447,12 +447,14 @@ async function runSync(){
         log("→ 未填 AppSecret，沿用服务已记住的凭据", "dim");
       }
       log("→ tools/call sync_draft_to_wechat（上传封面与正文图片、建立草稿，可能需要几十秒）", "dim");
-      return await callTool(url, "sync_draft_to_wechat", {
+      const args = {
         appid,
         title,
         cover_url: thumbUrl,
         content
-      });
+      };
+      if (secret) args.appsecret = secret;   // 带上凭据最可靠，不依赖服务端的缓存
+      return await callTool(url, "sync_draft_to_wechat", args);
     });
 
     resultBox.classList.add("show");
