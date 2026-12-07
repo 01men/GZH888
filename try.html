@@ -134,24 +134,21 @@
 <section id="run">
   <div class="wrap">
     <div class="sec-title">一键同步</div>
-    <div class="sec-sub">填入服务与文章内容，点击同步。服务地址与卡密保存在本浏览器（localStorage），不上传到任何第三方。</div>
+    <div class="sec-sub">填入服务与文章内容，点击同步。服务地址与公众号凭据保存在本浏览器（localStorage），只发往你填的服务地址，不经过任何第三方。</div>
 
     <div class="grid two">
       <!-- 连接配置 -->
       <div class="card">
         <label for="serverUrl">服务地址</label>
-        <input type="text" id="serverUrl" placeholder="https://&lt;env&gt;.service.tcloudbase.com/wxdraft">
+        <input type="text" id="serverUrl" placeholder="https://&lt;appid&gt;-&lt;sid&gt;.ap-shanghai.tencentscf.com/wxdraft">
         <div class="hint">MCP 端点 = 服务地址 + <code>/mcp</code>（如 https://…/wxdraft/mcp）</div>
-
-        <label for="cardKey">卡密（选填）</label>
-        <input type="password" id="cardKey" placeholder="留空即用试用模式；正式卡密用户填写">
 
         <label for="appid">公众号 AppID</label>
         <input type="text" id="appid" placeholder="wx1234567890abcdef">
 
         <label for="secret">公众号 AppSecret <span style="font-weight:400">（首次必填，之后可省略）</span></label>
         <input type="password" id="secret" placeholder="首次接入提供一次，服务记住后可不填">
-        <div class="hint">服务会记住该公众号配置；下次只带 AppID 即可。若换了新 Secret，以本次填写的为准并更新记录。</div>
+        <div class="hint">填了就先调用 <code>bind_account</code> 绑定/更新凭据；留空则沿用服务已记住的凭据。换了新 Secret 以本次为准。<b>建议每次都带上</b>——服务端缓存随实例回收会失效，带上凭据最稳。</div>
 
         <label class="check" style="margin-top:14px">
           <input type="checkbox" id="remember" checked> 在此浏览器中记住以上配置
@@ -162,17 +159,6 @@
       <div class="card">
         <label for="title">标题</label>
         <input type="text" id="title" placeholder="文章标题（≤64 字）" maxlength="64">
-
-        <div class="row">
-          <div>
-            <label for="author">作者（可选）</label>
-            <input type="text" id="author" placeholder="作者">
-          </div>
-          <div>
-            <label for="digest">摘要（可选，≤120 字）</label>
-            <input type="text" id="digest" placeholder="摘要" maxlength="120">
-          </div>
-        </div>
 
         <label for="content">正文（富文本粘贴 / HTML 源码均可）</label>
         <div id="content" class="editor" contenteditable="true" data-placeholder="点进输入框，然后把文章内容直接 Ctrl+V 粘贴进来——从 Word、网页、AI 对话复制均可，排版自动保留；也可以粘贴 HTML 源码"></div>
@@ -206,7 +192,7 @@
     <div class="sec-title">它是怎么做的</div>
     <div class="sec-sub">四步，全程不落地任何过程文件。</div>
     <div class="feat-grid">
-      <div class="feat"><span class="num">01</span><h3>卡密鉴权</h3><p>先鉴权，后执行。支持本地卡密与远程卡密服务，网关层可匿名、安全由卡密承担。</p></div>
+      <div class="feat"><span class="num">01</span><h3>凭据绑定</h3><p>首次提供 AppID / AppSecret 完成绑定，服务记住该公众号；之后只用 AppID 调用即可。</p></div>
       <div class="feat"><span class="num">02</span><h3>图片入素材库</h3><p>外链 / base64 图片下载后上传到<b>该公众号自己的素材库</b>，换回 media_id 或 CDN 地址。</p></div>
       <div class="feat"><span class="num">03</span><h3>原样替换</h3><p>只改 &lt;img&gt; 的 src / data-src 属性值，文本、样式、结构其余字节不动。</p></div>
       <div class="feat"><span class="num">04</span><h3>即用即删</h3><p>过程文件用完立即删除，云函数不留存任何文章与图片；记录只存元数据。</p></div>
@@ -218,7 +204,7 @@
 <section id="mcp">
   <div class="wrap">
     <div class="sec-title">接入你的 AI 客户端</div>
-    <div class="sec-sub">在 Claude / Cursor 等 MCP 客户端中加入以下配置（把地址与卡密换成你的）：</div>
+    <div class="sec-sub">在 Claude / Cursor 等 MCP 客户端中加入以下配置（把地址换成你的）：</div>
     <div class="card" style="padding:0; border:none; background:transparent">
       <div class="codeblock">
         <button class="copy-btn" onclick="copyBlock('mcpCfg', this)">复制</button>
@@ -230,7 +216,7 @@
   }
 }</pre>
       </div>
-      <p class="hint" style="margin-top:10px">试用无需任何密钥。正式卡密用户请在配置中加一段 <code>"headers": { "X-Card-Key": "你的卡密" }</code>。暴露的工具：<code>sync_draft</code>（同步草稿）、<code>upload_media</code>（素材上传）、<code>list_records</code> / <code>get_record</code>（记录查询）、<code>verify_card_key</code>（卡密校验）。</p>
+      <p class="hint" style="margin-top:10px">当前调用<b>免费开放</b>，无需任何密钥。服务暴露的工具：<code>bind_account</code>（绑定公众号凭据）、<code>sync_draft_to_wechat</code>（同步草稿到公众号草稿箱）。首次使用请让 AI 先调用 <code>bind_account</code> 完成绑定，之后只需给出 AppID。</p>
     </div>
   </div>
 </section>
@@ -240,9 +226,10 @@
   <div class="wrap">
     <div class="sec-title">常见问题</div>
     <div class="sec-sub"></div>
-    <details><summary>报错了怎么看？</summary><p>所有错误都返回「人话翻译 + 原始报错」：<code>message</code> 是一句话解释（如“服务器出口 IP 不在公众号 IP 白名单”），<code>raw_error</code> 保留原始 errcode/errmsg 供排查。</p></details>
-    <details><summary>公众号 IP 白名单怎么填？</summary><p>云函数开启了固定公网出口 IP，把它填入公众号后台「设置与开发 → 基本配置 → IP 白名单」即可（当前固定 IP：101.43.28.92）。</p></details>
-    <details><summary>一次能同步几篇？有什么限制？</summary><p>单次 1–8 篇（微信上限）。单图 ≤10MB，格式 png/jpg/jpeg/gif/bmp（webp 微信不支持，会明确报错）。标题 ≤64 字、摘要 ≤120 字。</p></details>
+    <details><summary>报错了怎么看？</summary><p>服务用「人话翻译 + 原始报错」返回：失败时 <code>content[0].text</code> 形如 <code>❌ 绑定失败：获取 access_token 失败: {'errcode': 40013, ...}</code>，页面会原样显示。常见的是 <code>40013 invalid appid</code>（AppID/Secret 不对）、<code>40164 invalid ip</code>（出口 IP 不在白名单）、<code>未找到已绑定的公众号APPID</code>（还没绑定，或 AppID 填错）。</p></details>
+    <details><summary>公众号 IP 白名单怎么填？</summary><p>服务使用固定公网出口 IP，把它填入公众号后台「设置与开发 → 基本配置 → IP 白名单」即可（当前固定 IP：101.43.28.92）。</p></details>
+    <details><summary>一次能同步几篇？有什么限制？</summary><p>每次同步 1 篇（多次调用即可发多篇）。单图 ≤10MB，格式 png/jpg/jpeg/gif/bmp（webp 微信不支持，会明确报错）。标题 ≤64 字。</p></details>
+    <details><summary>我的 AppSecret 会被存下来吗？</summary><p>会。为了实现「首次绑定、之后只给 AppID」，服务需要保存该公众号的凭据。正文与图片不会留存——图片转存到该公众号自己的素材库后，过程文件用完即删。</p></details>
   </div>
 </section>
 
@@ -257,7 +244,7 @@
 
 <script>
 /* ==================== 配置持久化 ==================== */
-const FIELDS = ["serverUrl","cardKey","appid","secret"];
+const FIELDS = ["serverUrl","appid","secret"];
 function saveCfg(){
   if(!document.getElementById("remember").checked) return;
   const cfg = {}; FIELDS.forEach(f => cfg[f] = document.getElementById(f).value.trim());
@@ -358,13 +345,12 @@ contentEl.addEventListener("input", () => {
 
 /* ==================== MCP 客户端 ==================== */
 let rpcId = 0;
-async function mcpCall(url, cardKey, method, params){
+async function mcpCall(url, method, params){
   rpcId += 1;
   const headers = {
     "Content-Type": "application/json",
     "Accept": "application/json, text/event-stream"
   };
-  if (cardKey) headers["X-Card-Key"] = cardKey;
   const resp = await fetch(url, {
     method: "POST",
     headers,
@@ -381,24 +367,43 @@ async function mcpCall(url, cardKey, method, params){
   return data.result;
 }
 
-async function mcpSession(url, cardKey, fn){
-  await mcpCall(url, cardKey, "initialize", {
+async function mcpSession(url, fn){
+  await mcpCall(url, "initialize", {
     protocolVersion: "2025-03-26",
     capabilities: {},
-    clientInfo: { name: "wx-draft-sync-web", version: "1.0.0" }
+    clientInfo: { name: "wx-draft-sync-web", version: "1.1.0" }
   });
   return await fn();
 }
 
+/* 服务把错误放在 result.isError + result.content[0].text（如「❌ 未找到已绑定的公众号APPID：xx」），
+   成功时同样可能只是纯文本，所以这里只负责把原文取出来，由调用方判断成败。 */
+function toolText(result){
+  const content = result && result.content;
+  if(content && content[0] && typeof content[0].text === "string") return content[0].text;
+  return "";
+}
 function toolPayload(result){
+  const text = toolText(result);
   const sc = result && result.structuredContent;
   if(sc && typeof sc === "object"){
     if(Object.keys(sc).length === 1 && sc.result !== undefined) return sc.result;
     return sc;
   }
-  const content = result && result.content;
-  if(content && content[0] && content[0].text){ try { return JSON.parse(content[0].text); } catch(e){ return { text: content[0].text }; } }
+  if(text){
+    try { return JSON.parse(text); } catch(e){ return { message: text }; }
+  }
   return result;
+}
+/* 调用一个工具：失败时抛出带原始报错文本的 Error
+   服务有两种失败信号：result.isError，以及文本以 ❌ 开头的业务失败，两者都按失败处理 */
+async function callTool(url, name, args){
+  const res = await mcpCall(url, "tools/call", { name, arguments: args });
+  const text = toolText(res);
+  if((res && res.isError) || /^\s*❌/.test(text)){
+    throw new Error(text || ("工具 " + name + " 执行失败"));
+  }
+  return { payload: toolPayload(res), text: text };
 }
 
 /* ==================== 操作 ==================== */
@@ -415,7 +420,6 @@ async function checkHealth(){
 
 async function runSync(){
   const url = mcpUrlOf();
-  const cardKey = document.getElementById("cardKey").value.trim();
   const appid = document.getElementById("appid").value.trim();
   const secret = document.getElementById("secret").value.trim();
   const title = document.getElementById("title").value.trim();
@@ -430,67 +434,66 @@ async function runSync(){
   btn.disabled = true; btn.textContent = "同步中…";
   clearLog();
   const resultBox = document.getElementById("resultBox"); resultBox.classList.remove("show");
-
-  const wechat = { appid };
-  if(secret) wechat.secret = secret;
-  const articles = [{
-    title,
-    author: document.getElementById("author").value.trim() || undefined,
-    digest: document.getElementById("digest").value.trim() || undefined,
-    content,
-    thumb: { url: thumbUrl }
-  }];
-  const args = { articles, wechat, request_id: "web-" + Date.now() };
+  const body = document.getElementById("resultBody");
 
   try{
     log("→ initialize  " + url, "dim");
-    const payload = await mcpSession(url, cardKey, async () => {
-      log("→ tools/call sync_draft（上传封面与正文图片、建立草稿，可能需要几十秒）", "dim");
-      const res = await mcpCall(url, cardKey, "tools/call", { name: "sync_draft", arguments: args });
-      return toolPayload(res);
+    const { payload, text } = await mcpSession(url, async () => {
+      if(secret){
+        log("→ tools/call bind_account（绑定/更新公众号凭据）", "dim");
+        const bind = await callTool(url, "bind_account", { appid, appsecret: secret });
+        log("✓ 公众号凭据已绑定" + (bind.text ? "：" + bind.text : ""), "ok");
+      }else{
+        log("→ 未填 AppSecret，沿用服务已记住的凭据", "dim");
+      }
+      log("→ tools/call sync_draft_to_wechat（上传封面与正文图片、建立草稿，可能需要几十秒）", "dim");
+      const args = {
+        appid,
+        title,
+        cover_url: thumbUrl,
+        content
+      };
+      if (secret) args.appsecret = secret;   // 带上凭据最可靠，不依赖服务端的缓存
+      return await callTool(url, "sync_draft_to_wechat", args);
     });
 
     resultBox.classList.add("show");
-    const body = document.getElementById("resultBody");
-    if(payload && payload.success){
-      log("✓ 同步成功", "ok");
-      const imgCount = payload.image_map ? Object.keys(payload.image_map).length : 0;
-      body.innerHTML = `
-        <div class="kv"><b>结果</b><span style="color:#1e7a3c;font-weight:700">✓ 已同步到公众号草稿箱</span></div>
-        <div class="kv"><b>draft_media_id</b><code>${esc(payload.draft_media_id)}</code></div>
-        <div class="kv"><b>公众号 AppID</b><code>${esc(payload.appid || "-")}（凭据来源：${esc(payload.account_source || "-")}）</code></div>
-        <div class="kv"><b>请求 ID</b><code>${esc(payload.request_id)}</code></div>
-        <div class="kv"><b>上传图片</b><span>${imgCount} 张已进入素材库</span></div>
-        <div class="kv"><b>封面 thumb_media_id</b><code>${esc(payload.articles && payload.articles[0] ? payload.articles[0].thumb_media_id : "-")}</code></div>`;
-      toast("同步成功");
-    }else{
-      const msg = (payload && (payload.message || payload.error)) || "未知错误";
-      const raw = payload && payload.raw_error ? JSON.stringify(payload.raw_error, null, 2) : "";
-      log("✗ " + msg, "err");
-      if(raw) log(raw, "dim");
-      body.innerHTML = `
-        <div class="kv"><b>结果</b><span style="color:#b3261e;font-weight:700">✗ 失败</span></div>
-        <div class="kv"><b>说明</b><span>${esc(msg)}</span></div>
-        ${payload && payload.code ? `<div class="kv"><b>错误码</b><code>${esc(payload.code)}</code></div>` : ""}
-        ${raw ? `<div class="kv"><b>原始报错</b><code>${esc(raw)}</code></div>` : ""}`;
-    }
+    log("✓ 同步成功", "ok");
+    body.innerHTML = `<div class="kv"><b>结果</b><span style="color:#1e7a3c;font-weight:700">✓ 已同步到公众号草稿箱</span></div>`
+      + renderRows(payload, text);
+    toast("同步成功");
   }catch(e){
-    log("✗ 请求失败：" + e.message, "err");
+    log("✗ " + e.message, "err");
     if(e.mcpError) log(JSON.stringify(e.mcpError, null, 2), "dim");
     const resultBox2 = document.getElementById("resultBox"); resultBox2.classList.add("show");
     document.getElementById("resultBody").innerHTML =
-      `<div class="kv"><b>结果</b><span style="color:#b3261e;font-weight:700">✗ 调用失败</span></div><div class="kv"><b>原因</b><span>${esc(e.message)}（若服务刚部署，可能存在跨域或路由传播延迟，稍后重试）</span></div>`;
+      `<div class="kv"><b>结果</b><span style="color:#b3261e;font-weight:700">✗ 失败</span></div>`
+      + `<div class="kv"><b>说明</b><span>${esc(e.message)}</span></div>`;
   }finally{
     btn.disabled = false; btn.textContent = "同步到草稿箱 ⟶";
   }
+}
+
+/* 把服务返回的对象渲染成 key-value 行；未知结构时原样展示，不猜字段名 */
+function renderRows(payload, rawText){
+  const rows = [];
+  const push = (k, v) => {
+    if(v === undefined || v === null || v === "") return;
+    rows.push(`<div class="kv"><b>${esc(k)}</b><code>${esc(typeof v === "object" ? JSON.stringify(v) : String(v))}</code></div>`);
+  };
+  if(payload && typeof payload === "object" && !Array.isArray(payload)){
+    Object.keys(payload).forEach(k => push(k, payload[k]));
+  }else if(payload !== undefined && payload !== null){
+    push("返回", String(payload));
+  }
+  if(rawText) push("原始返回", rawText);
+  return rows.join("") || `<div class="kv"><b>返回</b><span>（服务未返回内容）</span></div>`;
 }
 
 function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
 
 function fillDemo(){
   document.getElementById("title").value = "三月产品月报";
-  document.getElementById("author").value = "产品组";
-  document.getElementById("digest").value = "本月上线功能与数据回顾";
   document.getElementById("thumbUrl").value = "https://picsum.photos/900/383";
   document.getElementById("content").innerHTML =
 `<section style="font-family:-apple-system,'PingFang SC',sans-serif;font-size:15px;color:#333;line-height:1.8;padding:0 16px">
