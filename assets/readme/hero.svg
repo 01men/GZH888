@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-labelledby="title desc">
+  <title id="title">GZH888 - MCP server for WeChat Official Account drafts</title>
+  <desc id="desc">GZH888 delivers AI-written articles verbatim to a WeChat Official Account drafts box. The panel shows an HTML body in which only the image URL is rewritten to WeChat's CDN; every other byte is sent unchanged.</desc>
+
+  <!-- canvas -->
+  <rect x="0.5" y="0.5" width="1199" height="399" rx="26" fill="#f7f6f3" stroke="#e4e2dc" stroke-width="1"/>
+
+  <!-- title block -->
+  <g id="title-block">
+    <rect x="64" y="56" width="135" height="30" rx="15" fill="#c8f04b"/>
+  <text x="131.5" y="77" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700" fill="#20310a" text-anchor="middle">MCP SERVER</text>
+  <text x="215" y="77" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="500" fill="#6b6b6b">Streamable HTTP</text>
+  <text x="62" y="174" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="84" font-weight="800" fill="#1a1a1a" letter-spacing="-1">GZH888</text>
+  <text x="64" y="234" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="26" font-weight="600" fill="#1a1a1a">AI-written articles, delivered</text>
+  <text x="64" y="273" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="26" font-weight="600" fill="#1a1a1a">verbatim to your WeChat drafts box.</text>
+  <rect x="64" y="308" width="106" height="32" rx="16" fill="#ffffff" stroke="#e4e2dc" stroke-width="1"/>
+  <text x="117" y="330.12" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="600" fill="#1a1a1a" text-anchor="middle">2 tools</text>
+  <rect x="180" y="308" width="169" height="32" rx="16" fill="#ffffff" stroke="#e4e2dc" stroke-width="1"/>
+  <text x="264.5" y="330.12" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="600" fill="#1a1a1a" text-anchor="middle">no access key</text>
+  <rect x="359" y="308" width="190" height="32" rx="16" fill="#ffffff" stroke="#e4e2dc" stroke-width="1"/>
+  <text x="454" y="330.12" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="600" fill="#1a1a1a" text-anchor="middle">fixed egress IP</text>
+  </g>
+
+  <!-- mechanism: only the image URL is rewritten -->
+  <g id="mechanism">
+    <rect x="696" y="56" width="440" height="292" rx="14" fill="#17181d"/>
+  <text x="722" y="104" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace" font-size="18" font-weight="500" fill="#9a9ba2">content.html</text>
+    <rect x="1001" y="84" width="111" height="28" rx="14" fill="#c8f04b"/>
+  <text x="1056.5" y="103" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700" fill="#20310a" text-anchor="middle">1 change</text>
+  <text x="722" y="150" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace" font-size="18" font-weight="500" fill="#e8e6e1">&lt;section style="font-size:15px"&gt;</text>
+  <text x="722" y="186" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace" font-size="18" font-weight="500" fill="#e8e6e1">  &lt;p style="color:#333"&gt;公众号&lt;/p&gt;</text>
+  <text x="704" y="222" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace" font-size="18" font-weight="700" fill="#6b6b6b">-</text>
+  <text x="722" y="222" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace" font-size="18" font-weight="500" fill="#6b6b6b">&lt;img src="https://img.host/a.png"&gt;</text>
+    <rect x="698" y="238" width="426" height="32" rx="7" fill="#c8f04b" opacity="0.16"/>
+  <text x="704" y="258" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace" font-size="18" font-weight="700" fill="#c8f04b">+</text>
+    <text x="722" y="258" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace" font-size="18" font-weight="500" fill="#e8e6e1">&lt;img src="<tspan font-weight="700" fill="#c8f04b">https://mmbiz.qpic.cn/…</tspan>"&gt;</text>
+    <rect x="704" y="298" width="10" height="10" rx="3" fill="#c8f04b"/>
+  <text x="722" y="308" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="19" font-weight="600" fill="#e8e6e1">Everything else: byte-for-byte.</text>
+  </g>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-labelledby="title desc">
+  <title id="title">GZH888 - 公众号草稿同步 MCP</title>
+  <desc id="desc">GZH888 把 AI 写好的文章原样送进公众号草稿箱：只替换正文里的图片地址为微信 CDN 地址，其余字节原样送达。</desc>
+
+  <!-- canvas -->
+  <rect x="0.5" y="0.5" width="1199" height="399" rx="26" fill="#f7f6f3" stroke="#e4e2dc" stroke-width="1"/>
+
+  <!-- title block -->
+  <g id="title-block">
+    <rect x="64" y="56" width="108" height="30" rx="15" fill="#c8f04b"/>
+  <text x="118" y="77" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700" fill="#20310a" text-anchor="middle">MCP 服务</text>
+  <text x="188" y="77" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="500" fill="#6b6b6b">Streamable HTTP</text>
+  <text x="62" y="174" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="84" font-weight="800" fill="#1a1a1a" letter-spacing="-1">GZH888</text>
+  <text x="64" y="234" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="26" font-weight="600" fill="#1a1a1a">AI 写好的文章，原样送进</text>
+  <text x="64" y="273" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="26" font-weight="600" fill="#1a1a1a">你的公众号草稿箱。</text>
+  <rect x="64" y="308" width="104" height="32" rx="16" fill="#ffffff" stroke="#e4e2dc" stroke-width="1"/>
+  <text x="116" y="330.12" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="600" fill="#1a1a1a" text-anchor="middle">2 个工具</text>
+  <rect x="178" y="308" width="100" height="32" rx="16" fill="#ffffff" stroke="#e4e2dc" stroke-width="1"/>
+  <text x="228" y="330.12" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="600" fill="#1a1a1a" text-anchor="middle">无需密钥</text>
+  <rect x="288" y="308" width="132" height="32" rx="16" fill="#ffffff" stroke="#e4e2dc" stroke-width="1"/>
+  <text x="354" y="330.12" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="600" fill="#1a1a1a" text-anchor="middle">固定出口 IP</text>
+  </g>
+
+  <!-- mechanism: only the image URL is rewritten -->
+  <g id="mechanism">
+    <rect x="696" y="56" width="440" height="292" rx="14" fill="#17181d"/>
+  <text x="722" y="104" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace" font-size="18" font-weight="500" fill="#9a9ba2">content.html</text>
+    <rect x="986" y="84" width="126" height="28" rx="14" fill="#c8f04b"/>
+  <text x="1049" y="103" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700" fill="#20310a" text-anchor="middle">仅 1 处改动</text>
+  <text x="722" y="150" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace" font-size="18" font-weight="500" fill="#e8e6e1">&lt;section style="font-size:15px"&gt;</text>
+  <text x="722" y="186" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace" font-size="18" font-weight="500" fill="#e8e6e1">  &lt;p style="color:#333"&gt;公众号&lt;/p&gt;</text>
+  <text x="704" y="222" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace" font-size="18" font-weight="700" fill="#6b6b6b">-</text>
+  <text x="722" y="222" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace" font-size="18" font-weight="500" fill="#6b6b6b">&lt;img src="https://img.host/a.png"&gt;</text>
+    <rect x="698" y="238" width="426" height="32" rx="7" fill="#c8f04b" opacity="0.16"/>
+  <text x="704" y="258" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace" font-size="18" font-weight="700" fill="#c8f04b">+</text>
+    <text x="722" y="258" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace" font-size="18" font-weight="500" fill="#e8e6e1">&lt;img src="<tspan font-weight="700" fill="#c8f04b">https://mmbiz.qpic.cn/…</tspan>"&gt;</text>
+    <rect x="704" y="298" width="10" height="10" rx="3" fill="#c8f04b"/>
+  <text x="722" y="308" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="19" font-weight="600" fill="#e8e6e1">其余字节原样送达。</text>
+  </g>
+</svg>
