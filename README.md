@@ -30,12 +30,12 @@
 
 | 工具 | 必填参数 | 可选参数 | 说明 |
 | --- | --- | --- | --- |
-| `bind_account` | `appid`、`appsecret` | — | 校验并绑定公众号凭据，存入服务端缓存并同步一条记录到飞书多维表格 |
+| `bind_account` | `appid`、`appsecret` | — | 校验并绑定公众号凭据，存入服务端 SQLite |
 | `sync_draft_to_wechat` | `appid`、`title`、`cover_url`、`content` | `appsecret`、`author`、`digest` | 封面与正文图片转存到微信素材库 / CDN 后建立草稿 |
 
 **凭据怎么给**：`sync_draft_to_wechat` 带上 `appsecret` 最可靠；不带则用服务端缓存的凭据。
 服务端缓存是尽力而为（SCF 实例回收后会失效），所以「每次都带上 AppSecret」是最稳的用法；
-`bind_account` 的作用是校验 + 写入飞书表格。
+`bind_account` 的作用是校验 + 写入服务端 SQLite。
 
 **图片怎么处理**：正文里的 `<img>` 会解析出 `src` / `data-src`，图片下载后经
 `media/uploadimg` 上传，再把地址替换成微信 CDN 地址——**除图片地址外正文其余字节不动**，
@@ -61,17 +61,17 @@
 
 - **无需任何密钥或卡密**，直接填 MCP 地址即可调用。
 - **每次同步 1 篇**（多次调用可发多篇）。图片 png/jpg/jpeg/gif/bmp，单张 ≤10MB（webp 微信不支持）；标题 ≤64 字，摘要 ≤120 字。
-- 服务端会缓存公众号凭据（SQLite，随 SCF 实例回收失效）；正文与图片不留存，过程文件用完即删。
+- 服务端会缓存公众号凭据（SQLite，随 SCF 实例回收失效）；凭据只存这个库，不同步任何第三方系统。正文与图片不留存，过程文件用完即删。
 - 出口 IP 固定为 `101.43.28.92`，换机器或换云厂商后需同步更新公众号白名单与本仓库文案。
 
 ## 维护者备忘
 
 - 本仓库只有静态前端（GitHub Pages，`main` 分支根目录）。**后端不在本仓库**，跑在腾讯云函数上：
   SCF Web 函数 `MCP-wechat-GZH`（namespace `default`，地域 `ap-shanghai`，Python3.10，512MB，固定 EIP `101.43.28.92`）。
-- 后端源码本地仓库：`~/projects/MCP-wechat-GZH`（含 README / DEPLOY.md / .env.example）。
-  部署方式：`zip` 打包 → `tccli scf UpdateFunctionCode --FunctionName MCP-wechat-GZH --Namespace default --ZipFile fileb://code.zip --InstallDependency TRUE --Publish`。
-- ⚠️ 依赖**不要**打进包里，用 `--InstallDependency TRUE` 让平台按 `requirements.txt` 安装（原线上包 76MB 就是把依赖打进去的）。
-- 密钥一律走函数环境变量，`.env` 不进代码包（线上旧包里的 `.env` 含飞书密钥，建议轮换）。
+- 后端源码本地仓库：`~/projects/MCP-wechat-GZH`（含 README / DEPLOY.md / .env.example）；
+  打包、上传、环境变量与踩坑记录以其中的 `DEPLOY.md` 为准。
+- `.env` 不进代码包；服务端不对接任何第三方表格或系统，公众号凭据只存 SQLite。
+- 线上 SQLite 在实例 `/tmp`、不持久，本地每周一自动拉一份留底（后端仓库 `scripts/backup_sqlite.py`，保留 30 天）。
 - 前端改动后可用下面的命令自检（无需真实公众号凭据）：
 
 ```bash
